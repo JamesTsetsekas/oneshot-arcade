@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "crownfall",
+  "model": "gpt-6.2-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:43:31.2989478Z",
+  "finishedAt": "2026-11-19T08:47:50.9756097Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "stack": [
+    "JavaScript ES modules",
+    "Canvas 2D",
+    "Web Audio",
+    "Node.js",
+    "Playwright"
+  ],
+  "summary": "Lead a three-champion guild through two sky-island lanes to destroy the enemy Crown Engine.",
+  "selfScore": {
+    "polish": 7,
+    "playability": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Offline bot match. Choose Field training for guided play.",
+  "purity": "one-shot",
+  "durationMinutes": 124
+}

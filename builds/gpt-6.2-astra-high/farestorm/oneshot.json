@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "game": "farestorm",
+  "model": "gpt-6.2-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:45:08.1689657Z",
+  "finishedAt": "2026-11-19T09:09:40.1186791Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "stack": [
+    "JavaScript",
+    "Three.js",
+    "Vite",
+    "Web Audio"
+  ],
+  "summary": "Drive the Galeport waterfront, bank timed fares and chain style in a complete local Arcade Shift.",
+  "selfScore": {
+    "polish": 7,
+    "playability": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Single-player Arcade Shift vertical slice.",
+  "purity": "one-shot",
+  "durationMinutes": 145
+}

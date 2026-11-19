@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "shardfront",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:42:28.1138488Z",
+  "finishedAt": "2026-11-19T08:53:30.006Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Three.js",
+    "React",
+    "Web Audio"
+  ],
+  "summary": "Mine, expand and fight to destroy the enemy relay in an asymmetric RTS on Glass Ravine.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Desktop WebGL 2. Local single-player.",
+  "purity": "one-shot",
+  "durationMinutes": 131
+}

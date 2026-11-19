@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "game": "protocol",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:43:21.4036333Z",
+  "finishedAt": "2026-11-19T09:11:09.4245345Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "Web Audio"
+  ],
+  "summary": "Lead a five-person unit through a local tactical match and fight to arm or disarm the Cipher at either vault in Aperture Annex.",
+  "selfScore": {
+    "playability": 7,
+    "polish": 7,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "One human player and nine local bots. The slice uses a quick match and requires WebGL 2 and pointer lock.",
+  "purity": "one-shot",
+  "durationMinutes": 148
+}

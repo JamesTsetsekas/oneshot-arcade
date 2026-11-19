@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "game": "breachline",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:43:10.658Z",
+  "finishedAt": "2026-11-19T09:15:03.195Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "React",
+    "Babylon.js",
+    "Web Audio",
+    "Node Test Runner"
+  ],
+  "summary": "Lead Tideline through a complete 6v6 bot match on a coastal relay platform, building Momentum and earning local match XP.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Offline Practice only. Edge production smoke check and 16 simulation tests passed.",
+  "purity": "one-shot",
+  "durationMinutes": 152
+}

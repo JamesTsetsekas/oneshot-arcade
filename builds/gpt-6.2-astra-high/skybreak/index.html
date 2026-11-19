@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#233a38" />
+    <title>Skybreak · The Highwake</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="Skybreak game world"></canvas>
+    <div id="grain"></div>
+    <div id="hud" hidden>
+      <header id="brand">
+        <strong class="insignia"></strong>
+        <div><b>SKYBREAK</b><small>SOLO CIRCUIT</small></div>
+      </header>
+      <div id="compass"></div>
+      <aside id="radar">
+        <div class="maphead"><span>⌖ &nbsp; FIELD MAP</span><kbd>M</kbd></div>
+        <canvas id="mini" width="260" height="196"></canvas>
+        <div id="field"></div>
+      </aside>
+      <div id="loc">
+        <div class="micro">HIGHWAKE &nbsp;/&nbsp; SECTOR 04</div>
+        <b id="place">Wind Abbey</b>
+      </div>
+      <div id="population"></div>
+      <div id="feed"></div>
+      <div id="cross"><i></i><i></i><i></i><i></i></div>
+      <div id="hit"></div>
+      <div id="toast"></div>
+      <div id="prompt"></div>
+      <section id="vitals">
+        <div class="pilot">
+          <span class="insignia"></span
+          ><span>ROOK <small> / &nbsp; FREEWING</small></span
+          ><i>01</i>
+        </div>
+        <div class="meter">
+          <span>⬡</span>
+          <div><i id="ag"></i></div>
+          <b id="agnum"></b>
+        </div>
+        <div class="meter hp">
+          <span>✚</span>
+          <div><i id="hp"></i></div>
+          <b id="hpnum"></b>
+        </div>
+      </section>
+      <section id="gear">
+        <div id="weapon"></div>
+        <div id="slots"></div>
+      </section>
+      <div id="hurt"></div>
+    </div>
+    <div id="mapview" hidden>
+      <section>
+        <div class="micro">CHART NO. 04 &nbsp; / &nbsp; FIELD OPERATIONS</div>
+        <h2>The Highwake</h2>
+        <canvas id="map" width="580" height="440"></canvas>
+        <p>
+          ▲ YOUR POSITION &nbsp; · &nbsp; ○ CALMFIELD &nbsp; · &nbsp; M TO CLOSE
+        </p>
+      </section>
+    </div>
+    <div id="overlay">
+      <div class="panel">
+        <div class="ribbon">
+          <span class="insignia"></span> HIGHWAKE FLIGHT DIVISION
+        </div>
+        <div id="panelbody"></div>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

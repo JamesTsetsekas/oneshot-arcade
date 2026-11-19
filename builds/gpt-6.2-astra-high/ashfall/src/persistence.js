@@ -1,0 +1,5 @@
+const db=new Promise((ok,no)=>{const r=indexedDB.open('ashfall-covenant-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('saves');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})
+function checksum(text){let n=2166136261;for(let i=0;i<text.length;i++)n=Math.imul(n^text.charCodeAt(i),16777619);return n>>>0}
+function read(req){return new Promise((ok,no)=>{req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})}
+export async function loadSave(){const d=await db,tx=d.transaction('saves'),store=tx.objectStore('saves');const records=await Promise.all(['current','backup'].map(k=>read(store.get(k))));for(const v of records)if(v&&checksum(v.text)===v.hash)return JSON.parse(v.text);return null}
+export async function save(s){const d=await db,text=JSON.stringify(s.snapshot()),tx=d.transaction('saves','readwrite'),store=tx.objectStore('saves');const old=await read(store.get('current'));if(old&&old.hash===checksum(old.text))store.put(old,'backup');store.put({text,hash:checksum(text)},'current');return new Promise((ok,no)=>{tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})}

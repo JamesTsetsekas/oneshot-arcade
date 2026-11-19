@@ -1,0 +1,1 @@
+{"name":"breachline-k17","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite --port 5620 --strictPort","build":"vite build --base=./","test":"node --test rules.test.js"},"dependencies":{"three":"0.180.0"},"devDependencies":{"vite":"6.3.6","playwright":"1.56.1"}}

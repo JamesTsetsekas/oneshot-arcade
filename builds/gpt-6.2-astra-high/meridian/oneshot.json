@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "game": "meridian",
+  "model": "gpt-6.2-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:44:43.8420719Z",
+  "finishedAt": "2026-11-19T08:54:34.686Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Babylon.js",
+    "Vite",
+    "Web Audio"
+  ],
+  "summary": "Ride a waterfront courier shift, earn a graded payout and continue exploring South Quay.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Press E to take First Shift and exchange the manifest at each loading bay.",
+  "purity": "one-shot",
+  "durationMinutes": 130
+}

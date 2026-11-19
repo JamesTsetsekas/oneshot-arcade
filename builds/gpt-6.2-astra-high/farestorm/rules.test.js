@@ -1,0 +1,17 @@
+﻿import test from 'node:test';import assert from 'node:assert/strict';import {create,advance,stops,traffic,grade,route,taxis} from './rules.js';
+const ticks=(s,n,k={})=>{for(let i=0;i<n;i++)advance(s,k)};
+test('Clock expires and freezes final state',()=>{let s=create();ticks(s,3601);assert.equal(s.end,true);let t=s.t;advance(s,{});assert.equal(s.t,t)});
+test('Stationary handbrake cannot farm style or charge',()=>{let s=create();ticks(s,300,{drift:true,left:true});assert.equal(s.chain,0);assert.equal(s.boost,40)});
+test('Stopped pickup, payout, extension and five new candidates',()=>{let s=create();[s.x,s.z]=stops[0];ticks(s,16);assert.equal(s.fare.to,1);[s.x,s.z]=stops[1];let t=s.time;ticks(s,16);assert.equal(s.fare,null);assert.equal(s.delivered,1);assert.ok(s.score>=450);assert.ok(s.time>t);assert.equal(new Set(s.candidates).size,5)});
+test('Drive-through does not board',()=>{let s=create();[s.x,s.z]=stops[0];s.v=12;ticks(s,20);assert.equal(s.fare,null)});
+test('Expired fare awards no score',()=>{let s=create();[s.x,s.z]=stops[0];ticks(s,16);s.patience=-1.99;s.z=20;advance(s,{});assert.equal(s.fare,null);assert.equal(s.score,0)});
+test('Boost requires motion and drains charge',()=>{let s=create();ticks(s,1,{boost:true,go:true});assert.equal(s.boost,40);s.v=10;advance(s,{go:true,boost:true});assert.ok(s.boost<40);assert.equal(s.chain,0)});
+test('Taxi tuning changes acceleration',()=>{let speeds=taxis.map((_,i)=>{let s=create(i);ticks(s,45,{go:true});return s.v});assert.ok(speeds[1]>speeds[0]&&speeds[0]>speeds[2])});
+test('Seeded traffic stays within quay over long simulation',()=>{for(let i=0;i<720;i++){let a=traffic(i);assert.deepEqual(a,traffic(i));assert.ok(a.every(c=>c.z>=-197&&c.z<=103))}});
+test('Route ends at assigned destination',()=>{let s=create();for(let i=0;i<stops.length;i++)assert.deepEqual(route(s,i).at(-1),stops[i].slice(0,2))});
+test('Reset costs shift time and restores heading',()=>{let s=create();s.yaw=2;ticks(s,92,{reset:true});assert.ok(s.time<56);assert.equal(s.yaw,0)});
+test('Rank improves with banked fare',()=>{let s=create();assert.equal(grade(s),'D');s.score=2200;assert.equal(grade(s),'A')});
+test('Different fare lengths are offered at start',async()=>{const {tier}=await import('./rules.js');let s=create();assert.ok(new Set(s.candidates.map(i=>tier(s,i))).size>=2)});
+test('An alley traversal is banked only once per shift',()=>{let s=create();s.x=-120;s.z=-183;advance(s,{});s.z=-151;advance(s,{});assert.equal(s.found.length,1);assert.equal(s.chain,1);s.z=-183;advance(s,{});s.z=-151;advance(s,{});assert.equal(s.chain,1)});
+test('Hard collision interrupts bankable drift',()=>{let s=create();s.x=7.99;s.motion=s.yaw=Math.PI/2;s.v=22;s.chain=5;s.drift=.8;advance(s,{drift:true,right:true});assert.equal(s.hits,1);assert.equal(s.chain,0)});
+test('Inside drop zone the final second can be recovered',()=>{let s=create();s.fare={from:0,to:1};[s.x,s.z]=stops[1];s.time=.04;s.par=s.patience=20;ticks(s,17);assert.equal(s.end,false);assert.equal(s.delivered,1);assert.ok(s.time>0)});

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "protocol",
+  "model": "gpt-6.2-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:43:19.2843066Z",
+  "finishedAt": "2026-11-19T09:03:48.194Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "stack": [
+    "JavaScript",
+    "Three.js",
+    "Vite",
+    "Web Audio",
+    "Playwright"
+  ],
+  "summary": "Lead a five-operator squad through a two-vault, first-to-three Cipher Breach match at Aperture Annex.",
+  "selfScore": {
+    "polish": 7,
+    "playability": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Local practice against bots. Side swap after round two. Deploy Squad starts each round. T3 reports the initial session as cancelled after its final report was emitted. The final files were preserved without a restart or code repair.",
+  "purity": "one-shot",
+  "durationMinutes": 140
+}

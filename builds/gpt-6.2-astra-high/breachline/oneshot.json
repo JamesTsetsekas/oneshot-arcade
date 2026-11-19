@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "breachline",
+  "model": "gpt-6.2-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:43:02.3920716Z",
+  "finishedAt": "2026-11-19T08:50:24.7923344Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "stack": [
+    "JavaScript",
+    "Three.js",
+    "Vite",
+    "Web Audio",
+    "Playwright"
+  ],
+  "summary": "Fight a local 6v6 Team Clash around the carrier dish of Relay Station K-17.",
+  "selfScore": {
+    "polish": 7,
+    "playability": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Offline practice. Select the 75-point drill for regulation length.",
+  "purity": "one-shot",
+  "durationMinutes": 127
+}

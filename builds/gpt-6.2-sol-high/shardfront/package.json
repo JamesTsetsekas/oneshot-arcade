@@ -1,0 +1,15 @@
+{
+  "name": "shardfront",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5700 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/*.test.ts",
+    "capture": "node scripts/capture.mjs",
+    "benchmark": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/benchmark.ts"
+  },
+  "dependencies": { "three": "0.180.0", "react": "19.1.1", "react-dom": "19.1.1" },
+  "devDependencies": { "@types/three": "0.180.0", "@types/react": "19.1.12", "@types/react-dom": "19.1.9", "typescript": "5.9.2", "vite": "6.4.3", "playwright": "1.55.0" }
+}

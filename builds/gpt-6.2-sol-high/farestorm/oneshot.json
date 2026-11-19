@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "farestorm",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:45:22.4345943Z",
+  "finishedAt": "2026-11-19T09:16:46.880Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "React",
+    "Web Audio API"
+  ],
+  "summary": "Race Galeport’s shift clock, chain waterfront taxi fares, and turn driving style into Tailwind and tips.",
+  "selfScore": {
+    "playability": 7,
+    "polish": 8,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Arcade Shift vertical slice. WebGL 2 required.",
+  "purity": "one-shot",
+  "durationMinutes": 151
+}

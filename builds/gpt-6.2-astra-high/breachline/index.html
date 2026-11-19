@@ -1,0 +1,19 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#192c31"><title>Breachline — Relay Station K-17</title><link rel="stylesheet" href="./style.css"></head><body>
+<canvas id="scene"></canvas>
+<main id="hud" hidden>
+<div class="radarbox"><header><i class="signal"></i> TAC MAP <span>K–17</span></header><canvas id="radar" width="300" height="218"></canvas><footer><em></em><b id="zone">SOUTH APRON</b></footer></div>
+<section class="match"><div class="mode"><i></i> TEAM CLASH <i></i></div><div class="scores"><b id="blue">00</b><section><small>TIME LEFT</small><strong id="timer">04:00</strong></section><b id="red">00</b></div><div class="goal" id="goal"></div></section>
+<section class="topright"><div class="stamp"><i class="sigil"></i> BREACHLINE</div><div id="feed"></div></section>
+<div id="markers"></div><div id="reticle"><i></i><i></i><i></i><i></i><b></b></div><div id="hitmark">×</div><div id="notice"></div><div id="hurt"></div><div id="direction"></div>
+<section class="vitals"><div class="operator"><i class="sigil"></i><div><small>VECTOR UNIT  /  01</small><strong>NOMAD</strong></div></div><div class="hp"><b>✚</b> <strong id="health">100</strong><span id="healthbar"></span></div></section>
+<div class="bindings"><span><kbd>TAB</kbd> ROSTER</span><span><kbd>ESC</kbd> MENU</span></div>
+<section class="armory"><div class="support"><div class="pips"><i></i><i></i><i></i></div><b id="mom">0 / 3</b> RECON SWEEP <kbd>4</kbd></div><div class="ammo"><div><div class="class" id="weaponclass">01 / PRIMARY</div><strong id="weaponname">AR-4 JACKAL</strong><small id="firemode">▮▮▮ AUTO</small></div><div class="count"><b id="rounds">30</b><small id="capacity">/ 30</small></div></div></section>
+</main>
+<div id="screen"><div class="menuveil"></div><div class="topbrand"><i class="sigil"></i> FIELD SYSTEMS <span>/</span> K–17</div>
+<section class="briefing"><div class="eyebrow"><em></em> FIELD EXERCISE &nbsp; / &nbsp; 017</div><h1>BREACH<span>LINE</span></h1><p class="sub">RELAY STATION K–17</p><div class="rule"></div><div class="kithead"><span>SELECT FIELD KIT</span><span>01 — 03</span></div><div id="kits"></div><button id="deploy">DEPLOY TO STATION <b>⟶</b></button><div class="menumeta"><i></i> LOCAL PRACTICE <span>6 VS 6</span><label class="length">DRILL <select id="length" aria-label="Match length"><option value="35">35 PTS / 4 MIN</option><option value="75">75 PTS / 8 MIN</option></select></label></div></section>
+<div class="mapcaption"><small>FACILITY  /  COASTAL NETWORK</small><strong>Carrier Array</strong><span>SECTOR 17 &nbsp; • &nbsp; SOUTH APRON</span></div><footer class="menufoot">WASD &nbsp; MOVE <i>/</i> MOUSE &nbsp; AIM <i>/</i> LMB &nbsp; FIRE <i>/</i> RMB &nbsp; OPTIC</footer></div>
+<div id="modal" hidden><article><div class="eyebrow"><em></em> FIELD SYSTEMS &nbsp; / &nbsp; K–17</div><h2 id="modalTitle"></h2><div id="modalText"></div><button id="action"></button></article></div>
+<section id="recap" hidden><small>OPERATOR DOWN</small><h2>Signal lost.</h2><p id="recapText"></p><p id="timeline"></p><b id="respawn"></b><p id="nextkit"></p></section>
+<div id="roster" hidden></div><script type="module" src="./game.js"></script></body></html>
+
+

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "game": "ashfall",
+  "model": "gpt-6.2-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:42:40.2168972Z",
+  "finishedAt": "2026-11-19T08:53:09.7265245Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 17,
+    "failed": 0
+  },
+  "stack": [
+    "JavaScript",
+    "Vite",
+    "Three.js",
+    "WebGL 2",
+    "Web Audio",
+    "IndexedDB"
+  ],
+  "summary": "Two Wardens cross the Soot March and Hollow Archive to silence the Orison Engine, forge stronger charms and replay the act on Veteran.",
+  "selfScore": {
+    "polish": 7,
+    "playability": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Click the class name above the skill bar to choose a Warden. Claim the northern seal after defeating the Engine.",
+  "purity": "one-shot",
+  "durationMinutes": 130
+}

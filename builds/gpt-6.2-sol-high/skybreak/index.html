@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142827">
+  <title>Skybreak · The Highwake</title>
+</head>
+<body>
+  <canvas id="scene" aria-label="Skybreak game view"></canvas>
+  <div id="shade"></div>
+  <main id="app">
+    <section id="front" aria-label="Main menu">
+      <header class="mast">
+        <div class="wordmark"><i class="mark"></i><span>SKYBREAK</span></div>
+        <div class="mast-status"><b></b> OFFLINE SOLO <span>/</span> THE HIGHWAKE</div>
+        <button data-action="settings">Settings <span>↗</span></button>
+      </header>
+      <div class="hero">
+        <div class="kicker"><i></i> HIGHWAKE TRANSIT AUTHORITY</div>
+        <h1>SKY<span>BREAK</span></h1>
+        <p class="hero-copy">Drop into the Highwake. Scavenge what you can.<br>Outlast the Riftstorm.</p>
+        <div class="menu-actions">
+          <button class="primary" data-action="solo"><span class="button-icon">➤</span><span><strong>QUICK DROP</strong><small>Solo · 24 pilots</small></span><span class="action-arrow">↗</span></button>
+          <button class="secondary" data-action="practice"><span class="button-icon target-icon">◎</span><span><strong>PRACTICE RANGE</strong><small>Movement &amp; weapons</small></span><span class="action-arrow">↗</span></button>
+        </div>
+      </div>
+      <div class="menu-map">
+        <div class="inset-head"><span>DEPLOYMENT AREA</span><span class="live-dot"></span></div>
+        <canvas id="chart-menu" width="228" height="210" aria-label="Chart of the Highwake"></canvas>
+        <div class="inset-foot"><strong>THE HIGHWAKE</strong><span>01 / 06</span></div>
+      </div>
+      <footer class="front-footer"><span>◈ &nbsp; SOLO SALVAGE LEAGUE</span><span>SURVIVAL TRIALS &nbsp; / &nbsp; BUILD 01</span></footer>
+    </section>
+    <section id="hud" aria-label="Match HUD" hidden>
+      <div class="hud-brand">
+        <div class="wordmark"><i class="mark"></i><span>SKYBREAK</span></div>
+        <div class="hud-region"><b></b><span id="region">THE HIGHWAKE</span></div>
+      </div>
+      <div id="compass" class="compass"></div>
+      <aside class="radar">
+        <div class="radar-head"><span><i></i> FIELD NAV</span><kbd>M</kbd></div>
+        <canvas id="chart-small" width="180" height="155" aria-label="Minimap"></canvas>
+        <div class="field-read"><div><small id="field-msg">CALMFIELD</small><strong id="field-time">00:00</strong></div><span id="field-phase">01 / 06</span></div>
+        <div class="match-read"><span><i>◈</i> <b id="alive">24</b> ALIVE</span><span><i>✦</i> <b id="kills">0</b> ELIMS</span></div>
+      </aside>
+      <div id="feed"></div>
+      <div id="stage" hidden><div class="kicker" id="stage-kicker"></div><strong id="stage-head"></strong><p id="stage-copy"></p></div>
+      <div id="reticle"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="hit" aria-hidden="true">×</div>
+      <div id="toast" hidden></div>
+      <div id="interaction" hidden></div>
+      <div id="notice" hidden></div>
+      <div class="status">
+        <div class="status-head"><span class="pilot"><i></i> PILOT / 01</span><span id="status-mode">ON FOOT</span></div>
+        <div class="bars">
+          <div class="bar shield" id="aegis"><span>◇</span><div><i></i></div><b>50</b></div>
+          <div class="bar health" id="health"><span>+</span><div><i></i></div><b>100</b></div>
+          <div class="reserve"><span>RESERVE <b id="reserve">00</b></span><span>AIR / SPRINT <b id="energy"></b></span></div>
+        </div>
+        <div class="key-strip"><span><kbd>WASD</kbd> Move</span><span><kbd>⇧</kbd> Sprint</span><span><kbd>SPACE</kbd> Jump</span></div>
+      </div>
+      <div class="loadout">
+        <div class="held"><span id="held-name">EMPTY HANDS</span><strong id="ammo-read">—</strong></div>
+        <div id="slots" class="slots"></div>
+        <div class="key-strip"><span><kbd>E</kbd> Salvage</span><span><kbd>R</kbd> Reload</span><span><kbd>TAB</kbd> Pack</span></div>
+      </div>
+    </section>
+    <div id="vignette"></div>
+    <section class="overlay" id="map-panel" aria-label="Tactical map" hidden>
+      <div class="dialog chart-dialog">
+        <div class="panel-head"><div><div class="kicker">NAVIGATION CHART</div><h2>THE HIGHWAKE</h2></div><button class="icon-button" data-action="resume" aria-label="Close map">×</button></div>
+        <canvas id="chart-full" width="640" height="530" aria-label="Tactical map"></canvas>
+        <div class="chart-legend"><span><i></i> Current field</span><span><i></i> Next field</span><span>Click the chart to set a waypoint</span><kbd>M / ESC</kbd></div>
+      </div>
+    </section>
+    <section class="overlay" id="dialog" hidden><div class="dialog" id="dialog-content"></div></section>
+    <section id="loading" aria-live="polite"><i class="mark"></i><strong>SKYBREAK</strong><span>Charting the Highwake…</span></section>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
+

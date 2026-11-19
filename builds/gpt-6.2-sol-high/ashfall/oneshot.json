@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "game": "ashfall",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:42:43.049Z",
+  "finishedAt": "2026-11-19T08:59:30.2193389Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 17,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "React",
+    "Web Audio",
+    "IndexedDB",
+    "Playwright"
+  ],
+  "summary": "An isometric action RPG with two callings, two bosses, seeded loot, and a replayable Veteran expedition.",
+  "selfScore": {
+    "polish": 7,
+    "playability": 8,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Desktop WebGL 2 required. Single-player and offline after loading. Operational workspace-boundary correction was delivered mid-run after relative edits touched the parent repository; no game-design feedback or code fixes were supplied.",
+  "purity": "iterated",
+  "durationMinutes": 137
+}

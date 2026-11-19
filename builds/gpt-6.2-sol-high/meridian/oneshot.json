@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "game": "meridian",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:44:53.2700510Z",
+  "finishedAt": "2026-11-19T08:58:06.1075102Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "WebGL 2"
+  ],
+  "summary": "Ride South Quay on a courier shift, copy a port ledger, and shake Harbor Patrol before returning to free roam.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 7,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Two story jobs and rotating courier work. Chromium sub-path and offline checkpoint resume verified.",
+  "purity": "one-shot",
+  "durationMinutes": 133
+}

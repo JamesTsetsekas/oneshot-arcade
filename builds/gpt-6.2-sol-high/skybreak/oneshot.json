@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "skybreak",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:44:33.6138804Z",
+  "finishedAt": "2026-11-19T09:15:44.338Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "WebGL 2",
+    "Web Audio"
+  ],
+  "summary": "Drop from a transit skiff, scavenge the Highwake, and outlast 23 local rivals as the Calmfield closes.",
+  "selfScore": {
+    "polish": 7,
+    "playability": 8,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Offline Solo and Practice.",
+  "purity": "one-shot",
+  "durationMinutes": 151
+}

@@ -23,6 +23,10 @@ Click any build for its details: the screenshot, the model's own one-shot report
 | Fable 5.2 | Claude Code | high | `builds/claude-fable-5.2-high/` |
 | Opus 5.5 | Claude Code | high | `builds/claude-opus-5.5-high/` |
 | Sonnet 5.5 | Claude Code | high | `builds/claude-sonnet-5.5-high/` |
+| GPT-6.2 Astra | Codex | high | `builds/gpt-6.2-astra-high/` |
+| GPT-6.2 Sol | Codex | high | `builds/gpt-6.2-sol-high/` |
+
+The GPT-6.2 collection began on November 19, 2026, using fresh T3 sessions, the existing v1.1 instructions and unchanged game briefs. Older submissions are retained. Agent versions can differ between collection dates. New kickoff messages also restrict browser cleanup to processes the entrant started; no task hints or artifact feedback are provided.
 
 | # | Game | Genre | Brief |
 | --- | --- | --- | --- |
@@ -35,7 +39,9 @@ Click any build for its details: the screenshot, the model's own one-shot report
 | 07 | Meridian Run | Open-world courier adventure | [brief](prompts/games/07-meridian-run-browser-open-world.md) |
 | 08 | Farestorm | Arcade taxi driving | [brief](prompts/games/08-farestorm-browser-arcade-driving.md) |
 
-The GPT-6 Astra builds came from the original *Astra Oneshots* collection, before the harness existed. Four of them were remade or kept from an earlier attempt, and the dashboard marks those **ITERATED**. Every build made with the harness is a true one-shot.
+The GPT-6 Astra builds came from the original *Astra Oneshots* collection, before the harness existed. Four of them were remade or kept from an earlier attempt, and the dashboard marks those **ITERATED**. Harness-based entries are marked one-shot unless a documented intervention occurred.
+
+In the GPT-6.2 cohort, Sol's Ashfall is marked **ITERATED** because it received an operational workspace correction after relative edits touched the parent repository. No game-design feedback or code repairs were supplied. Astra's Last Protocol emitted its final report before T3 marked the session cancelled; its final artifact is preserved with that execution note, without a restart.
 
 ## Play locally
 

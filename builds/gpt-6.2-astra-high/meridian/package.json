@@ -1,0 +1,19 @@
+{
+  "name": "meridian-run",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5660",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test tests.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "8.34.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.1",
+    "typescript": "5.8.3",
+    "playwright-core": "1.55.0"
+  }
+}

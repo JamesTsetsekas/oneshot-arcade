@@ -1,0 +1,7 @@
+import {writeFile} from 'node:fs/promises'
+export async function captureFrame(page,frames){frames.push((await page.screenshot({type:'jpeg',quality:76})).toString('base64'))}
+export async function encodeHighlights(context,frames){const p=await context.newPage();try{const result=await p.evaluate(async frames=>{
+ const c=document.createElement('canvas');c.width=960;c.height=540;const g=c.getContext('2d');const images=await Promise.all(frames.map(src=>new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=no;img.src='data:image/jpeg;base64,'+src})));
+ const stream=c.captureStream(10),rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:1100000}),parts=[];const done=new Promise(ok=>rec.onstop=ok);rec.ondataavailable=e=>parts.push(e.data);rec.start();for(const img of images){g.fillStyle='#18211e';g.fillRect(0,0,960,540);const sc=Math.min(960/img.width,540/img.height);g.drawImage(img,(960-img.width*sc)/2,(540-img.height*sc)/2,img.width*sc,img.height*sc);await new Promise(ok=>setTimeout(ok,360))}rec.stop();await done;for(const t of stream.getTracks())t.stop();const blob=new Blob(parts,{type:'video/webm'});return await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(blob)})
+ },frames);await writeFile('oneshot/expedition.webm',Buffer.from(result,'base64'));console.log('Encoded '+frames.length+' chronological gameplay captures as expedition.webm.')}finally{await p.close()}}
+

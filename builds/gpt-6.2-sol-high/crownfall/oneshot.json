@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "crownfall",
+  "model": "gpt-6.2-sol-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-11-19",
+  "startedAt": "2026-11-19T06:43:55.4925299Z",
+  "finishedAt": "2026-11-19T09:02:35.909Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Three.js",
+    "Web Audio",
+    "Node test runner"
+  ],
+  "summary": "Lead a three-hero squad across two lanes, claim neutral buffs, and break the Crown Engine in a solo 3v3 siege.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 7,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Local 3v3 with five bots.",
+  "purity": "one-shot",
+  "durationMinutes": 139
+}

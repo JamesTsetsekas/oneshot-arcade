@@ -25,7 +25,7 @@ if (!fs.existsSync(workspace)) {
 const target = path.join(root, "builds", modelId, gameId);
 const SKIP = new Set([
   "node_modules", "dist", ".git", ".vite", "coverage", "test-results", "playwright-report",
-  ".cache", ".turbo", ".parcel-cache", "BRIEF.md", "ONESHOT.md",
+  ".cache", ".turbo", ".parcel-cache", ".browser", ".npm-cache", "BRIEF.md", "ONESHOT.md",
 ]);
 const SKIP_FILE = /^(\.env(\..*)?|.*\.(log|pem|key|tsbuildinfo))$/;
 fs.rmSync(target, { recursive: true, force: true });
