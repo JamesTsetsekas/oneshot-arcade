@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#122632" />
+    <link rel="icon" href="./quay.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Meridian Run · South Quay</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud" hidden>
+      <div id="mission">
+        <div id="tag"></div>
+        <h1></h1>
+        <div id="line"></div>
+        <div id="optional"></div>
+      </div>
+      <div id="location">
+        <b id="place"></b><span id="clock"></span>
+        <div id="wallet"></div>
+        <div id="alert"></div>
+      </div>
+      <div id="nav">
+        <canvas id="radar" width="420" height="420"></canvas>
+        <div id="health"><b>+</b><i></i><span></span></div>
+        <div id="keys"><kbd>M</kbd> MAP　 <kbd>P</kbd> PHONE</div>
+      </div>
+      <div id="vehicle"></div>
+      <div id="prompt"></div>
+      <div id="toast"></div>
+      <div id="marker"></div>
+      <div id="aim"></div>
+      <div id="hit"></div>
+    </div>
+    <div id="overlay">
+      <section>
+        <small>SOUTH QUAY　 /　 01</small>
+        <h2>MERIDIAN <em>RUN</em></h2>
+        <p>Loading Port Meridian…</p>
+      </section>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

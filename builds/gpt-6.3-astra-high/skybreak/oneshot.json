@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "skybreak",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:36.385Z",
+  "finishedAt": "2026-12-12T05:45:52.670Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "React",
+    "Web Audio"
+  ],
+  "summary": "Drop onto a compact Highwake, loot caches and outlast 23 bots in an offline third-person battle royale with a separate practice range.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Local solo slice with accelerated rounds. Practice is shown in the primary still, with Solo descent and landing also captured in oneshot/.",
+  "purity": "one-shot",
+  "durationMinutes": 45
+}

@@ -1,0 +1,1 @@
+Babylon.js core 8.56.2 | Babylon.js contributors | https://github.com/BabylonJS/Babylon.js | Apache License 2.0 (Apache-2.0.txt). Bundled, transformed and minified by Vite.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101b39" />
+    <title>Farestorm — Galeport</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="ui">
+      <div id="hud" hidden>
+        <div class="score">
+          <label>SHIFT TOTAL</label>
+          <div id="total"></div>
+          <small id="rides"></small>
+        </div>
+        <div class="clock">
+          <div id="ticker"></div>
+          <div id="goal"></div>
+        </div>
+        <div id="pulse"></div>
+        <div id="toast"></div>
+        <div id="sub"></div>
+        <div id="signs"></div>
+        <div id="radar">
+          <canvas width="440" height="440" id="map"></canvas
+          ><b id="district"></b>
+        </div>
+        <div class="dial">
+          <div id="velocity"></div>
+          <div id="power"></div>
+        </div>
+        <div id="hint"></div>
+        <div id="receipt"></div>
+      </div>
+      <div id="screen">
+        <div class="loading">FARESTORM <span> / </span> WARMING UP…</div>
+      </div>
+      <div id="tools"></div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "game": "meridian",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:47.233Z",
+  "finishedAt": "2026-12-12T05:40:02.600Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "WebGL 2",
+    "Web Audio",
+    "Playwright"
+  ],
+  "summary": "Ride the South Quay waterfront, deliver parcels to Tide Market, evade patrols and earn Trust in an original 3D courier sandbox.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Opens directly in gameplay. Press E to mount, M for the map, P for dispatch, Esc for controls. Safe saves resume at Breakwater.",
+  "purity": "one-shot",
+  "durationMinutes": 39
+}

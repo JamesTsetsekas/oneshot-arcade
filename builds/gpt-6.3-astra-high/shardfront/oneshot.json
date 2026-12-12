@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "game": "shardfront",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:08.465Z",
+  "finishedAt": "2026-12-12T05:48:03.775Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Three.js",
+    "WebGL 2",
+    "React",
+    "Web Audio",
+    "Vitest",
+    "Playwright"
+  ],
+  "summary": "Build a mining base, assemble a mixed army and break the rival headquarters in a two-faction 3D skirmish on Glass Ravine.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 7
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Local single-player slice. Select Worker and press B to build. X selects the army, then tap A and click the northeast red diamond to attack move. The recorded Easy match is shorter than the brief's target.",
+  "purity": "one-shot",
+  "durationMinutes": 48
+}

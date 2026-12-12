@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "game": "crownfall",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:29.207Z",
+  "finishedAt": "2026-12-12T05:52:12.637Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Three.js",
+    "Canvas 2D",
+    "Web Audio",
+    "Node test",
+    "Playwright Core"
+  ],
+  "summary": "Draft one of six heroes, push two lanes with bot allies and break the enemy Crown Engine in a compact 3v3 sky-island battle.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Local solo match with five bots. Buy a starter with P and right-click a lane to start the clock. Tutorial opens guided practice. No online services.",
+  "purity": "one-shot",
+  "durationMinutes": 52
+}

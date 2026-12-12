@@ -25,8 +25,11 @@ Click any build for its details: the screenshot, the model's own one-shot report
 | Sonnet 5.5 | Claude Code | high | `builds/claude-sonnet-5.5-high/` |
 | GPT-6.2 Astra | Codex | high | `builds/gpt-6.2-astra-high/` |
 | GPT-6.2 Sol | Codex | high | `builds/gpt-6.2-sol-high/` |
+| GPT-6.3 Astra | Codex | high | `builds/gpt-6.3-astra-high/` |
 
 The GPT-6.2 collection began on November 19, 2026, using fresh T3 sessions, the existing v1.1 instructions and unchanged game briefs. Older submissions are retained. Agent versions can differ between collection dates. New kickoff messages also restrict browser cleanup to processes the entrant started; no task hints or artifact feedback are provided.
+
+The GPT-6.3 Astra collection uses the same v1.1 harness and eight frozen game briefs in fresh Codex sessions at high effort.
 
 | # | Game | Genre | Brief |
 | --- | --- | --- | --- |

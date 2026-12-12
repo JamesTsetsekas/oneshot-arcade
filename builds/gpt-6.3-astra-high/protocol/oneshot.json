@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "game": "protocol",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:23.218Z",
+  "finishedAt": "2026-12-12T05:38:27.728Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Three.js",
+    "WebGL 2",
+    "Canvas 2D",
+    "Web Audio",
+    "Playwright"
+  ],
+  "summary": "Play a local 5v5 Cipher Breach match with nine bots, two vaults, a round economy, team spectating and a halftime side swap.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Offline practice only. Quick defaults to first to three. Press B to buy or refund the opening rifle and Enter to start early. No online services.",
+  "purity": "one-shot",
+  "durationMinutes": 38
+}
