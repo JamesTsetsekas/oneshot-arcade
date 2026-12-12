@@ -117,6 +117,8 @@ Every build folder has an `oneshot.json` that the dashboard reads:
 2. **Start the model** in that directory with this kickoff message, sent identically to every model:
 
    > Your complete instructions are in this file: `<workspace>/ONESHOT.md`. Read it first and follow it exactly. That directory is your workspace and project root. Change into it before doing anything else, and do not read or list anything outside it. This is an autonomous one-shot: never ask questions, and work until the deliverable is finished.
+   >
+   > Run browser checks and captures in a fresh headless browser. Use browser automation for input and leave the shared desktop and physical mouse free. If a check requires a visible browser or desktop input, record it as unverified. Close only browser instances you started.
 
    Use the harness and effort recorded in `catalog/models.json`. Do not intervene. If you have to, for example to restart a crashed session, import the run with `--purity iterated --notes "what happened"`.
 
