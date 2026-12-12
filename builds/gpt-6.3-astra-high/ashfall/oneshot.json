@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "game": "ashfall",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:13.7969849Z",
+  "finishedAt": "2026-12-12T05:35:50.0858668Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "React",
+    "WebGL 2",
+    "Web Audio",
+    "IndexedDB",
+    "Vitest",
+    "Playwright"
+  ],
+  "summary": "Lead a battlemage or ranger from Ember Refuge through a haunted archive, defeat two bosses and return for Veteran hunts with crafted gear.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 7,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Single Warden slot. Normal victories tested in simulation for both classes. Chromium verification covered the opening, combat, save and reload. Compact authored layouts with seeded variation.",
+  "purity": "one-shot",
+  "durationMinutes": 36
+}

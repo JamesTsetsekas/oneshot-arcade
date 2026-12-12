@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "game": "farestorm",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:54.4818008Z",
+  "finishedAt": "2026-12-12T05:46:23.6096181Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 17,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Babylon.js",
+    "WebGL 2",
+    "Vite",
+    "Web Audio",
+    "Playwright"
+  ],
+  "summary": "Drive three storm cabs through Galeport, chase timed fares, launch from jump alleys and replay your last shift.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 7
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Enter starts Arcade Shift. Drive straight to the first green pickup and hold S at the brake prompt. Skill School is a single guided fare. Records and replays are local.",
+  "purity": "one-shot",
+  "durationMinutes": 45
+}

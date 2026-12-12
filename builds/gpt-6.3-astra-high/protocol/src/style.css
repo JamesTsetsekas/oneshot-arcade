@@ -1,0 +1,78 @@
+﻿@import "@fontsource/barlow-condensed/latin-800.css";
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/barlow/latin-800.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+:root{--lime:#d5fd59;--blue:#59eeef;--red:#ff785e;--steel:#98adba;--line:#ffffff25;font-family:Barlow,sans-serif;color:#f5f8f7;background:#0a131c;font-size:min(1.389vh,.78125vw);font-weight:600}
+*{box-sizing:border-box}
+body,canvas,#screen{margin:0;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;user-select:none}
+#hud{pointer-events:none}
+#screen:empty{display:none}
+#screen{background:#06131dba;display:flex;align-items:center;justify-content:center}
+#screen:has(.home){background:linear-gradient(90deg,#06111bf7 0%,#07151ded 22%,#07151d8c 44%,transparent 76%),linear-gradient(0deg,#07111cbc,transparent 34%)}
+.home{position:absolute;inset:0;padding:5rem 6.6rem;display:flex;align-items:center}
+.brand,.eyebrow,.tag,small,.mono,kbd,.rowlabel{font:500 1.2rem "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.brand{position:absolute;top:4.4rem;display:flex;gap:1.7rem;align-items:center;font-weight:bold}
+.brand svg{width:4.8rem;height:3.5rem;fill:var(--lime)}
+.live{display:inline-block;border-radius:50%;background:var(--lime);box-shadow:0 0 1rem #d5fd5940;width:.7rem;height:.7rem;margin-right:.9rem}
+.tag{color:#fff;position:absolute;right:5.3rem;top:4.6rem;background:#071522de;padding:.9rem 1.45rem;font-size:1.1rem}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big,.num{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase}
+h1{font-size:12.1rem;line-height:.795;letter-spacing:-.037em;transform:skew(-8deg);margin:0 0 2.6rem -.26rem}
+h1 span{color:var(--lime)}
+h2{font-size:5.3rem;line-height:1.06;letter-spacing:-.015em}
+h3{font-size:2.7rem;line-height:1.09}
+.eyebrow{color:var(--lime);margin-bottom:1.3rem}
+.intro{font-size:1.75rem;line-height:1.5;color:#d4dfe3;max-width:42rem;margin:1rem 0 3.2rem}
+.front{margin-top:3rem;width:41rem}
+.choice{display:flex;align-items:stretch;gap:.35rem;margin-bottom:1.2rem}
+button{border:1px solid var(--line);color:white;background:#13232dcc;cursor:pointer;padding:1.3rem 1.85rem;font:800 1.43rem Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em;transition:background .14s}
+button:hover,button:focus-visible{background:#2e4551;outline:1px solid var(--lime)}
+.choice button{flex:1;font-size:1.32rem;padding:1.2rem .5rem;color:#a4b6bf}
+.choice button.selected{background:#ffffff19;color:white;border-color:#ffffff9c;box-shadow:inset 0 -.24rem var(--lime)}
+button.primary{display:flex;justify-content:space-between;align-items:center;color:#111d21;background:var(--lime);border:0;padding:1.45rem 2.2rem;width:100%;font:800 2.45rem "Barlow Condensed",sans-serif;letter-spacing:.012em;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.3rem),calc(100% - 1.3rem) 100%,0 100%)}
+button.primary:hover{background:#ebffa2}
+.actions{display:flex;align-items:center;gap:1rem;margin-top:1rem}
+.actions>*{flex:1}
+.site{position:absolute;right:5.4rem;bottom:4.6rem;text-align:right;text-shadow:0 2px 8px #0007}
+.site h3{font-size:3.5rem;letter-spacing:.01em}
+.site small{color:#fff;font-size:1.18rem}
+.site small:before{content:"";display:inline-block;background:var(--lime);width:3rem;height:.25rem;vertical-align:middle;margin-right:1.2rem}
+.foot{position:absolute;bottom:4.5rem;left:6.6rem;font-size:1.14rem;color:#b2c2cb}
+.panel{background:#0b1721f7;border-top:2px solid var(--lime);padding:3.3rem 3.7rem;width:57rem;box-shadow:0 1rem 6rem #0004}
+.panel .primary{margin-top:2rem;font-size:2.1rem}
+.panel p{font-size:1.65rem;line-height:1.55;color:#d3dfe4;margin:1.5rem 0}
+.panel .actions .primary{margin:0}
+.panel h2{margin-bottom:2.3rem}
+.list{display:grid;gap:.55rem;margin:1.6rem 0}
+.list>div,.setting{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:1.68rem;padding:1rem 0}
+kbd{font-size:1.3rem;letter-spacing:.04em;color:var(--lime)}
+input{accent-color:var(--lime);width:20rem}
+input[type=checkbox]{width:2.2rem;height:2.2rem}
+.shop{width:90rem}
+.head{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.balance{color:var(--lime);font:600 3.4rem "Barlow Condensed"}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.6rem 0}
+.grid button{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:1.4rem 1.8rem}
+.grid b{font:600 2.35rem "Barlow Condensed";letter-spacing:0}
+.grid small{color:#9fb4be;display:block;margin-top:.4rem;font-size:1.02rem}
+.grid strong{color:var(--lime);font-size:1.9rem}
+button:disabled{opacity:.4;cursor:default;outline:0}
+.grid button.owned{background:#14424b;border-color:#2d7781;opacity:1}
+.grid .owned strong{font-size:1.35rem;color:var(--blue)}
+.board{width:80rem}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:1.5rem}
+td,th{padding:.69rem 1.1rem}
+tr{background:#ffffff08;border-bottom:1px solid #b4e2ff13}
+th{font:500 1.12rem 'IBM Plex Mono';text-transform:uppercase;color:var(--steel)}
+th:first-child,td:first-child{text-align:left}
+.friendly{color:var(--blue)}.hostile{color:var(--red)}
+.timeline{display:flex;gap:.4rem;margin-bottom:2rem}
+.timeline div{flex:1;padding:.7rem 0;text-align:center;font-size:1.36rem;background:#53f3fb25;border-bottom:2px solid var(--blue)}
+.timeline div.loss{border-color:var(--red);background:#ff725628}
+.timeline{margin-top:.65rem}
+.timeline div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.35rem}
+.timeline i{display:block;width:55%;background:var(--blue)}
+.timeline .loss i{background:var(--red)}
+.central{text-align:center}
+

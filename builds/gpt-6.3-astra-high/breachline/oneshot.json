@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "game": "breachline",
+  "model": "gpt-6.3-astra-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-12",
+  "startedAt": "2026-12-12T05:00:18.255Z",
+  "finishedAt": "2026-12-12T05:36:30.399Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 24,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Babylon.js",
+    "React",
+    "Vite",
+    "Web Audio",
+    "Vitest",
+    "Playwright"
+  ],
+  "summary": "An offline 6v6 Team Clash FPS with five editable kits, bot opponents, Momentum rewards and a complete match-to-requeue loop at Relay Station K-17.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 6
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Local Practice only. No networked rooms. Lower render scale if needed. npm ci reported three advisories.",
+  "purity": "one-shot",
+  "durationMinutes": 36
+}

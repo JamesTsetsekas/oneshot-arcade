@@ -63,6 +63,15 @@
       "harness": "Codex",
       "effort": "high",
       "color": "#38bdf8"
+    },
+    {
+      "id": "gpt-6.3-astra-high",
+      "label": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "high",
+      "color": "#f472b6"
     }
   ]
 }
