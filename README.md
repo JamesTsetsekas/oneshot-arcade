@@ -26,10 +26,13 @@ Click any build for its details: the screenshot, the model's own one-shot report
 | GPT-6.2 Astra | Codex | high | `builds/gpt-6.2-astra-high/` |
 | GPT-6.2 Sol | Codex | high | `builds/gpt-6.2-sol-high/` |
 | GPT-6.3 Astra | Codex | high | `builds/gpt-6.3-astra-high/` |
+| Opus 5.6 | Claude Code | high | `builds/claude-opus-5.6-high/` |
 
 The GPT-6.2 collection began on November 19, 2026, using fresh T3 sessions, the existing v1.1 instructions and unchanged game briefs. Older submissions are retained. Agent versions can differ between collection dates. New kickoff messages also restrict browser cleanup to processes the entrant started; no task hints or artifact feedback are provided.
 
 The GPT-6.3 Astra collection uses the same v1.1 harness and eight frozen game briefs in fresh Codex sessions at high effort.
+
+The Opus 5.6 collection uses the same v1.1 harness and eight frozen game briefs in fresh Claude Code sessions at high effort, started from T3 on December 22, 2026, with up to three running at once on one Mac.
 
 | # | Game | Genre | Brief |
 | --- | --- | --- | --- |

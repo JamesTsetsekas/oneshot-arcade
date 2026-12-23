@@ -1,0 +1,23 @@
+/** Vehicle tuning sheet. All makes and models are fictional. Units: kg, m, N, W, rad. */
+export type VehicleId = 'tansy' | 'marlowe' | 'quillon' | 'brigand' | 'pike' | 'sentinel' | 'kite' | 'peregrine';
+export interface VehicleSpec {
+  id: VehicleId; make: string; name: string; cls: 'compact' | 'sedan' | 'wagon' | 'muscle' | 'van' | 'police' | 'bike';
+  mass: number; len: number; width: number; height: number; wheelbase: number; track: number; radius: number; com: number;
+  power: number; force: number; top: number; brake: number; grip: number; rearGrip: number; drive: 'fwd' | 'rwd' | 'awd';
+  steer: number; freq: number; damp: number; gears: number; tough: number; seatX: number; seatY: number; seatZ: number;
+  value: number; engine: { base: number; cyl: number; growl: number }; cam: number;
+}
+export const VEHICLES: Record<VehicleId, VehicleSpec> = {
+  tansy: { id: 'tansy', make: 'Pell', name: 'Tansy', cls: 'compact', mass: 980, len: 3.7, width: 1.68, height: 1.5, wheelbase: 2.34, track: 1.44, radius: 0.3, com: 0.48, power: 78e3, force: 5200, top: 35, brake: 9.2, grip: 1.08, rearGrip: 1.1, drive: 'fwd', steer: 0.62, freq: 2.0, damp: 0.42, gears: 5, tough: 0.9, seatX: -0.36, seatY: 0.42, seatZ: 0.0, value: 1800, engine: { base: 54, cyl: 3, growl: 0.25 }, cam: 5.2 },
+  marlowe: { id: 'marlowe', make: 'Orrin', name: 'Marlowe', cls: 'sedan', mass: 1420, len: 4.65, width: 1.82, height: 1.45, wheelbase: 2.8, track: 1.56, radius: 0.33, com: 0.5, power: 128e3, force: 7600, top: 41, brake: 9, grip: 1.08, rearGrip: 1.08, drive: 'rwd', steer: 0.56, freq: 1.75, damp: 0.42, gears: 5, tough: 1, seatX: -0.39, seatY: 0.38, seatZ: 0.12, value: 3200, engine: { base: 46, cyl: 4, growl: 0.3 }, cam: 5.8 },
+  quillon: { id: 'quillon', make: 'Castellane', name: 'Quillon', cls: 'wagon', mass: 1560, len: 4.72, width: 1.86, height: 1.58, wheelbase: 2.82, track: 1.6, radius: 0.35, com: 0.54, power: 138e3, force: 8200, top: 40, brake: 8.8, grip: 1.1, rearGrip: 1.14, drive: 'awd', steer: 0.55, freq: 1.75, damp: 0.44, gears: 6, tough: 1.1, seatX: -0.4, seatY: 0.46, seatZ: 0.1, value: 3800, engine: { base: 44, cyl: 4, growl: 0.32 }, cam: 6 },
+  brigand: { id: 'brigand', make: 'Dunmore', name: 'Brigand', cls: 'muscle', mass: 1540, len: 4.75, width: 1.92, height: 1.32, wheelbase: 2.78, track: 1.62, radius: 0.35, com: 0.45, power: 285e3, force: 11800, top: 52, brake: 9.6, grip: 1.14, rearGrip: 1.04, drive: 'rwd', steer: 0.56, freq: 2.1, damp: 0.5, gears: 6, tough: 1.1, seatX: -0.4, seatY: 0.27, seatZ: -0.22, value: 7600, engine: { base: 37, cyl: 8, growl: 0.75 }, cam: 5.8 },
+  pike: { id: 'pike', make: 'Orrin', name: 'Pike Hauler', cls: 'van', mass: 2150, len: 5.3, width: 2.02, height: 2.35, wheelbase: 3.2, track: 1.72, radius: 0.36, com: 0.72, power: 118e3, force: 8800, top: 33, brake: 7.8, grip: 0.98, rearGrip: 1.04, drive: 'rwd', steer: 0.55, freq: 1.7, damp: 0.46, gears: 5, tough: 1.5, seatX: -0.46, seatY: 0.78, seatZ: 1.28, value: 4200, engine: { base: 34, cyl: 4, growl: 0.55 }, cam: 7.6 },
+  sentinel: { id: 'sentinel', make: 'Orrin', name: 'Sentinel Interceptor', cls: 'police', mass: 1650, len: 4.85, width: 1.88, height: 1.5, wheelbase: 2.9, track: 1.62, radius: 0.35, com: 0.49, power: 235e3, force: 10800, top: 49, brake: 9.8, grip: 1.18, rearGrip: 1.18, drive: 'rwd', steer: 0.56, freq: 2.0, damp: 0.5, gears: 6, tough: 1.4, seatX: -0.4, seatY: 0.38, seatZ: 0.12, value: 0, engine: { base: 40, cyl: 6, growl: 0.5 }, cam: 6 },
+  kite: { id: 'kite', make: 'Pell', name: 'Kite 250', cls: 'bike', mass: 225, len: 2.05, width: 0.7, height: 1.1, wheelbase: 1.36, track: 0.34, radius: 0.31, com: 0.5, power: 27e3, force: 1500, top: 37, brake: 8.6, grip: 1.1, rearGrip: 1.12, drive: 'rwd', steer: 0.55, freq: 2.0, damp: 0.5, gears: 5, tough: 0.7, seatX: 0, seatY: 0.8, seatZ: -0.18, value: 1500, engine: { base: 78, cyl: 1, growl: 0.45 }, cam: 4.6 },
+  peregrine: { id: 'peregrine', make: 'Castellane', name: 'Peregrine 900', cls: 'bike', mass: 270, len: 2.12, width: 0.72, height: 1.12, wheelbase: 1.44, track: 0.34, radius: 0.32, com: 0.48, power: 92e3, force: 2900, top: 55, brake: 9.8, grip: 1.24, rearGrip: 1.22, drive: 'rwd', steer: 0.5, freq: 2.2, damp: 0.55, gears: 6, tough: 0.8, seatX: 0, seatY: 0.78, seatZ: -0.22, value: 6400, engine: { base: 62, cyl: 4, growl: 0.6 }, cam: 4.8 },
+};
+export const CIVILIAN_MODELS: readonly VehicleId[] = ['tansy', 'tansy', 'tansy', 'marlowe', 'marlowe', 'marlowe', 'quillon', 'quillon', 'pike', 'brigand', 'kite', 'peregrine'];
+export const PAINTS: Record<string, number[]> = {
+  civ: [0xe9e2d0, 0x2f5d62, 0xc8553d, 0x24344d, 0x8a9a5b, 0xd9a441, 0x7b2d26, 0x9fb7bd, 0x1d1f21, 0x5b7a8c, 0xb8b2a7, 0x3f6f4f],
+};

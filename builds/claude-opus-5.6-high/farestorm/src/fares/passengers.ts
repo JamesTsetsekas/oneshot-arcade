@@ -1,0 +1,42 @@
+/** 24 original passenger archetypes: looks, preferences and short original barks. */
+import type { StyleCategory } from "../core/events";
+
+export type Hat = "none" | "cap" | "sun" | "beanie" | "top" | "bun" | "hood" | "helmet" | "beret" | "crown";
+export interface Passenger {
+  id: string; name: string; likes: Partial<Record<StyleCategory, number>>; crash: number; /** tip multiplier applied per collision */
+  want: string; skin: string; top: string; legs: string; hat: Hat; hatCol: string; size: number; voice: number; item?: "case" | "parcel" | "guitar" | "board" | "flower" | "camera";
+  hail: string; stunt: string; bump: string; arrive: string;
+}
+const P = (id: string, name: string, want: string, likes: Passenger["likes"], crash: number, look: [string, string, string, Hat, string, number, number], lines: [string, string, string, string], item?: Passenger["item"]): Passenger =>
+  ({ id, name, want, likes, crash, skin: look[0], top: look[1], legs: look[2], hat: look[3], hatCol: look[4], size: look[5], voice: look[6], hail: lines[0], stunt: lines[1], bump: lines[2], arrive: lines[3], item });
+
+export const PASSENGERS: Passenger[] = [
+  P("thrill", "Stunt Pilot", "Loves jumps and drifts", { air: 2, drift: 1.6 }, 0.95, ["#c98b62", "#ff5a3c", "#2d2a4a", "helmet", "#f7f2e6", 1, 1.15], ["Skip the scenic bit. Skip the ground too.", "Wheels up! That's my kind of cab!", "We call that a firm landing.", "Smooth as turbulence. Keep it!"]),
+  P("cake", "Cake Courier", "Hates collisions", { clean: 2, stop: 2 }, 0.72, ["#f2c9a0", "#ffd6e5", "#7d4f6b", "cap", "#ff8fb3", 0.95, 1.3], ["Three tiers of sponge. Be gentle.", "The icing! Mind the icing!", "That was the top tier!", "Not a crumb out of place. Nearly."], "parcel"),
+  P("tourist", "Postcard Tourist", "Tips for shortcuts", { shortcut: 2.2, air: 1.2 }, 0.9, ["#ffd9b8", "#37c8c3", "#e9d8a6", "sun", "#fff1c9", 1.02, 1.1], ["Take the road that isn't on the map!", "That's going on a postcard!", "Is that a local custom?", "I got nine photos of your elbow!"], "camera"),
+  P("clerk", "Late Clerk", "Wants raw speed", { clean: 1.8, oncoming: 1.5 }, 0.9, ["#8d5a3a", "#3d5a99", "#22253c", "none", "#000000", 1, 0.95], ["I was due there yesterday. Go!", "Faster is a kind of punctual!", "The clock felt that one.", "I'm only slightly doomed. Thank you!"], "case"),
+  P("drummer", "Club Drummer", "Tips big on long chains", { near: 1.5, needle: 1.8, drift: 1.4 }, 0.88, ["#5f3b28", "#7a3cff", "#191627", "beanie", "#27f0c8", 1, 0.85], ["Keep a beat going and I'll tip on it.", "Ha! Right on the off-beat!", "You dropped the tempo.", "What a set. Encore!"], "guitar"),
+  P("grandma", "Rally Gran", "Loves near misses", { near: 1.9, oncoming: 1.7 }, 0.95, ["#f0c7a4", "#b45bd6", "#5d4a7d", "bun", "#e8e8f2", 0.88, 1.4], ["Seatbelt's on, dear. Floor it.", "Closer! I could read their paper!", "In my day we hit things properly.", "Lovely run. Same time Tuesday?"]),
+  P("surfer", "Dawn Surfer", "Likes sand, grass and air", { air: 1.7, shortcut: 1.6 }, 0.94, ["#d79b6c", "#ffb43d", "#2f8fe0", "none", "#f3e08f", 1.04, 0.9], ["Swell's up. Beach it if you can.", "Big hang time, friend!", "Wipeout! It happens.", "Clean ride. Respect."], "board"),
+  P("inspector", "Tram Inspector", "Values a tidy drive", { stop: 2.4, clean: 1.8 }, 0.75, ["#a86f4b", "#ff6f59", "#31415e", "cap", "#ff6f59", 1.02, 0.8], ["I shall be noting your arrival time.", "That manoeuvre has no form.", "That one does have a form.", "Adequate. High praise, that."]),
+  P("chef", "Noodle Chef", "Soup on board: brake gently", { stop: 2, drift: 1.3 }, 0.78, ["#e2b088", "#fdfdf7", "#c9372c", "top", "#ffffff", 1.05, 0.9], ["Forty litres of broth. Drive like soup.", "It's swirling the right way!", "My broth! My beautiful broth!", "Still hot. You may have a bowl."], "parcel"),
+  P("poet", "Harbour Poet", "Tips for variety", { needle: 1.6, shortcut: 1.5, drift: 1.4 }, 0.9, ["#7a4b31", "#264a5e", "#1c1f33", "beret", "#c9372c", 1, 0.95], ["Take me somewhere that rhymes with Tuesday.", "Ah! A comma made of rubber!", "Too much punctuation.", "I shall call it 'Kerb, Regarded'."]),
+  P("diver", "Salvage Diver", "Loves the canal and ferry", { shortcut: 2, air: 1.4 }, 0.92, ["#c08457", "#1fb0a8", "#0f3b52", "beanie", "#ff8a3c", 1.06, 0.75], ["If it floats or sinks, I've been in it.", "Down periscope!", "Hull's fine. Hull's fine?", "Dry land. Hm. Overrated."]),
+  P("runner", "Courier Runner", "Wants raw speed", { clean: 2, near: 1.3 }, 0.9, ["#4c2f21", "#d7ff3f", "#20203a", "none", "#111111", 0.98, 1.2], ["My knees are done. Yours aren't.", "Now that's a split time!", "Shake it off. Shake it off.", "Personal best! For the taxi!"]),
+  P("gardener", "Roof Gardener", "Hates collisions", { clean: 1.6, stop: 1.8 }, 0.76, ["#b97a52", "#5fbf57", "#6b4a2e", "sun", "#d8f0a4", 0.97, 1.1], ["Mind the seedlings, they startle.", "The ferns enjoyed that!", "You've bruised a begonia.", "Everyone's still in their pots!"], "flower"),
+  P("magician", "Street Magician", "Tips for needle threading", { needle: 2.4, near: 1.4 }, 0.9, ["#f4d2ae", "#2b1b4d", "#2b1b4d", "top", "#1b1230", 1.03, 1], ["Watch closely. Nothing in the boot.", "Now you see the bus...", "That was not part of the trick.", "And for my finale: a tip!"], "case"),
+  P("judge", "Tide Judge", "Dislikes oncoming lanes", { stop: 1.8, clean: 1.6, oncoming: 0.4 }, 0.8, ["#8a5b40", "#262a3f", "#262a3f", "crown", "#f6f6ff", 1.02, 0.7], ["Proceed. With some caution.", "Objection! ...Overruled. Again!", "Let the dent be entered in evidence.", "The court finds you quick."]),
+  P("twins", "Kite Racer", "Loves big air", { air: 2.3 }, 0.94, ["#ffcfa3", "#ff4f8b", "#2f6fe0", "hood", "#ff4f8b", 0.84, 1.5], ["Find a hill! Find a big hill!", "We're a kite! We're a kite!", "Bonk!", "Can we do the hill again?"]),
+  P("captain", "Ferry Captain", "Steady hands, big tips", { stop: 2.2, shortcut: 1.5 }, 0.84, ["#d59a6d", "#1f3f8f", "#f3f0e4", "cap", "#ffffff", 1.08, 0.65], ["Steer small. Go large.", "Hard over! Ha! Good helm!", "That's what fenders are for.", "Alongside, neat as you like."]),
+  P("dj", "Lantern DJ", "Tips big on long chains", { drift: 1.7, near: 1.4, needle: 1.4 }, 0.9, ["#6b4230", "#27f0c8", "#22153a", "hood", "#ff3fa4", 1, 1], ["Give me a build. Then a drop.", "There's the drop!", "Bad edit. Keep rolling.", "That whole ride was a banger."]),
+  P("vet", "Parrot Vet", "Nervous bird aboard", { clean: 1.8, stop: 1.6 }, 0.78, ["#eab98f", "#e8f6f5", "#4aa38f", "none", "#7c3f1d", 0.98, 1.2], ["The parrot gets carsick. Fair warning.", "He says 'again'!", "He said a word I can't repeat.", "He's asleep. You're a marvel."], "parcel"),
+  P("student", "Exam Student", "Wants raw speed", { oncoming: 1.8, clean: 1.6 }, 0.92, ["#a5694a", "#ffe07a", "#3a4c86", "none", "#241616", 0.94, 1.25], ["The exam started four minutes ago!", "Physics! I just learned physics!", "I'll need a note about that.", "If I pass, it's your fault!"], "case"),
+  P("sculptor", "Scrap Sculptor", "Doesn't mind a dent", { drift: 1.4, near: 1.4 }, 1, ["#d7a27c", "#8a8f9c", "#4a3b2a", "helmet", "#ffcc33", 1.05, 0.8], ["Any loose panels? I'm buying.", "Such line! Such form!", "Ooh, keep that crease.", "Your cab is becoming art."]),
+  P("baker", "Night Baker", "Loves the steps", { shortcut: 1.9, stop: 1.4 }, 0.88, ["#c78a63", "#fff0d2", "#a35b36", "bun", "#7a3f20", 1, 1.05], ["Buns out in ten. Know any stairs?", "Up the crust! I mean, wow!", "Easy on the rolls.", "Warm bun for the driver!"], "parcel"),
+  P("collector", "Shell Collector", "Fragile cargo", { stop: 2, clean: 1.7 }, 0.7, ["#f3c7a0", "#ffb8a1", "#4f8fa8", "sun", "#ffffff", 0.92, 1.35], ["They're very old and very thin.", "Oh! Oh my! Do that again, slowly.", "I heard a crack. A small one.", "All whole. All but one."], "case"),
+  P("ace", "Retired Racer", "Demands proper driving", { drift: 1.8, needle: 1.6, clean: 1.4 }, 0.86, ["#b98563", "#f4f4f4", "#c9372c", "cap", "#c9372c", 1.04, 0.72], ["Hit your marks. I'll be counting.", "Patient hands. Now power. Yes!", "You looked at the wall. Never look.", "You'll do. You'll really do."]),
+];
+
+/** Shared urgent and failure barks, chosen by voice so characters stay consistent. */
+export const URGENT = ["Tick tock, cabbie!", "I can hear the clock from here!", "Any day now!", "Is there another pedal?"];
+export const FAILED = ["Never mind. I'll walk.", "Stop here. I've aged.", "We missed it. Out I get.", "This is me. Not my stop, but me."];

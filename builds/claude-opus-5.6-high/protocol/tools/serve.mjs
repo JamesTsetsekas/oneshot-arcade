@@ -1,0 +1,4 @@
+// Minimal static server for checking the build from a sub-path. Usage: node tools/serve.mjs <root> [port]
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
+const root = process.argv[2] ?? 'dist', port = +(process.argv[3] ?? 5932); const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.json': 'application/json' };
+createServer(async (q, r) => { let p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, ''); if (p.endsWith('/')) p += 'index.html'; try { const b = await readFile(join(root, p)); r.writeHead(200, { 'content-type': T[extname(p)] ?? 'application/octet-stream' }); r.end(b); } catch { r.writeHead(404); r.end('not found'); } }).listen(port, '127.0.0.1', () => console.log('serving', root, 'on', port));

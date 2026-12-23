@@ -1,0 +1,8 @@
+// Tiny static server that mounts dist/ under a sub-path: node scripts/serve.mjs [port] [prefix]
+import { createReadStream, existsSync, statSync } from 'node:fs'; import { createServer } from 'node:http'; import { extname, join, normalize, resolve } from 'node:path'; import { fileURLToPath } from 'node:url';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.json': 'application/json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.bin': 'application/octet-stream' };
+export function serve(port, prefix = '/games/breachline/', root = resolve(import.meta.dirname, '../dist')) {
+  const s = createServer((q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (!u.startsWith(prefix)) { r.writeHead(404).end('outside the mounted path'); return; } let f = normalize(join(root, u.slice(prefix.length))); if (!f.startsWith(root)) { r.writeHead(403).end(); return; } if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (!existsSync(f)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' }); createReadStream(f).pipe(r); });
+  return new Promise((ok, no) => { s.once('error', no); s.listen(port, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${s.address().port}${prefix}`, close: () => new Promise((r) => { s.closeAllConnections(); s.close(r); }) })); });
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const s = await serve(Number(process.argv[2] ?? 5922), process.argv[3]); console.log(s.url); }

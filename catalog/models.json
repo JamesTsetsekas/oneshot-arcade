@@ -72,6 +72,15 @@
       "harness": "Codex",
       "effort": "high",
       "color": "#f472b6"
+    },
+    {
+      "id": "claude-opus-5.6-high",
+      "label": "Opus 5.6",
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "harness": "Claude Code",
+      "effort": "high",
+      "color": "#c6d94a"
     }
   ]
 }

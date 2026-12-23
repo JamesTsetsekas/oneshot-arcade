@@ -1,0 +1,584 @@
+{
+  "browser": "chrome 159.0.8154.113",
+  "headless": true,
+  "platform": "darwin arm64",
+  "seconds": 188,
+  "passed": 86,
+  "failed": 0,
+  "bench": [
+    {
+      "units": 220,
+      "preset": "medium",
+      "gpuBefore": "idle",
+      "frames": 841,
+      "median": 59.880239520962,
+      "low": 59.52380952380566,
+      "worst": 16.80000000000109,
+      "calls": 130,
+      "tris": 987259,
+      "step": 2.5264985806467193,
+      "left": 129,
+      "main": 1.5
+    },
+    {
+      "units": 220,
+      "preset": "high",
+      "gpuBefore": "idle",
+      "frames": 360,
+      "median": 59.88023952095874,
+      "low": 59.52380952380888,
+      "worst": 16.80000000000109,
+      "calls": 144,
+      "tris": 1282675,
+      "step": 2.6453939528021664,
+      "left": 181,
+      "main": 1.7999999523162842
+    },
+    {
+      "units": 220,
+      "preset": "low",
+      "gpuBefore": "idle",
+      "frames": 361,
+      "median": 59.88023952095874,
+      "low": 59.52380952380888,
+      "worst": 16.80000000000109,
+      "calls": 115,
+      "tris": 594200,
+      "step": 2.685658372703006,
+      "left": 179,
+      "main": 1.2999999523162842
+    },
+    {
+      "units": 400,
+      "preset": "medium",
+      "gpuBefore": "idle",
+      "frames": 481,
+      "median": 59.88023952095874,
+      "low": 59.52380952380566,
+      "worst": 16.80000000000109,
+      "calls": 130,
+      "tris": 1324123,
+      "step": 4.19877505019235,
+      "left": 338,
+      "main": 1.9000000953674316
+    }
+  ],
+  "checks": [
+    {
+      "part": "benchmark",
+      "name": "220 units, 1080p Medium: median 60 FPS",
+      "ok": true,
+      "detail": "59.9 FPS on ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version) (headless Chrome, 60 Hz cap)"
+    },
+    {
+      "part": "benchmark",
+      "name": "220 units, 1080p Medium: 1% low at least 50 FPS",
+      "ok": true,
+      "detail": "59.5 FPS, worst frame 16.8 ms, 129 units left at the end"
+    },
+    {
+      "part": "benchmark",
+      "name": "220 units, medium: draw calls within budget",
+      "ok": true,
+      "detail": "peak 130 calls, 0.99M triangles, median 59.9 FPS, 1% low 59.5, GPU before: idle"
+    },
+    {
+      "part": "benchmark",
+      "name": "220 units, high: draw calls within budget",
+      "ok": true,
+      "detail": "peak 144 calls, 1.28M triangles, median 59.9 FPS, 1% low 59.5, GPU before: idle"
+    },
+    {
+      "part": "benchmark",
+      "name": "220 units, low: draw calls within budget",
+      "ok": true,
+      "detail": "peak 115 calls, 0.59M triangles, median 59.9 FPS, 1% low 59.5, GPU before: idle"
+    },
+    {
+      "part": "benchmark",
+      "name": "400 units, medium: draw calls within budget",
+      "ok": true,
+      "detail": "peak 130 calls, 1.32M triangles, median 59.9 FPS, 1% low 59.5, GPU before: idle"
+    },
+    {
+      "part": "recovery",
+      "name": "missing WebGL 2 shows an explanation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "recovery",
+      "name": "context loss pauses and explains",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "recovery",
+      "name": "the match does not advance while graphics are gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "recovery",
+      "name": "graphics return with the match paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "recovery",
+      "name": "the match continues",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "recovery",
+      "name": "the restored scene is really drawn",
+      "ok": true,
+      "detail": "1901 of 2304 sampled pixels lit"
+    },
+    {
+      "part": "recovery",
+      "name": "hiding the tab pauses the match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "recovery",
+      "name": "damaged settings fall back with a notice",
+      "ok": true,
+      "detail": "Your settings could not be fully read. The stored data was damaged and has been replaced with defaults."
+    },
+    {
+      "part": "recovery",
+      "name": "no unexpected console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 100%",
+      "name": "box selection takes exactly the boxed squad",
+      "ok": true,
+      "detail": "8 of 8"
+    },
+    {
+      "part": "input 100%",
+      "name": "click selects the unit under the pointer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 100%",
+      "name": "control group recalls the squad",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 100%",
+      "name": "Shift-queued waypoints run in order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 100%",
+      "name": "minimap order lands where it was clicked",
+      "ok": true,
+      "detail": "{\"x\":43.747455423885086,\"z\":120.04951974042035}"
+    },
+    {
+      "part": "input 100%",
+      "name": "double recall jumps the camera to the group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 100%",
+      "name": "rally point sends a new unit where it was set",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 100%",
+      "name": "a rebound key works in the match",
+      "ok": true,
+      "detail": "KeyN, 8 moving, then stopped true"
+    },
+    {
+      "part": "input 100%",
+      "name": "interface fits the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 100%",
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 125%",
+      "name": "box selection takes exactly the boxed squad",
+      "ok": true,
+      "detail": "8 of 8"
+    },
+    {
+      "part": "input 125%",
+      "name": "click selects the unit under the pointer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 125%",
+      "name": "control group recalls the squad",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 125%",
+      "name": "Shift-queued waypoints run in order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 125%",
+      "name": "minimap order lands where it was clicked",
+      "ok": true,
+      "detail": "{\"x\":43.85584973017411,\"z\":120.12539437323588}"
+    },
+    {
+      "part": "input 125%",
+      "name": "double recall jumps the camera to the group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 125%",
+      "name": "rally point sends a new unit where it was set",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 125%",
+      "name": "a rebound key works in the match",
+      "ok": true,
+      "detail": "KeyN, 8 moving, then stopped true"
+    },
+    {
+      "part": "input 125%",
+      "name": "interface fits the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 125%",
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 150%",
+      "name": "box selection takes exactly the boxed squad",
+      "ok": true,
+      "detail": "8 of 8"
+    },
+    {
+      "part": "input 150%",
+      "name": "click selects the unit under the pointer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 150%",
+      "name": "control group recalls the squad",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 150%",
+      "name": "Shift-queued waypoints run in order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 150%",
+      "name": "minimap order lands where it was clicked",
+      "ok": true,
+      "detail": "{\"x\":44.80688212884819,\"z\":118.42758235101941}"
+    },
+    {
+      "part": "input 150%",
+      "name": "double recall jumps the camera to the group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 150%",
+      "name": "rally point sends a new unit where it was set",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 150%",
+      "name": "a rebound key works in the match",
+      "ok": true,
+      "detail": "KeyN, 8 moving, then stopped true"
+    },
+    {
+      "part": "input 150%",
+      "name": "interface fits the window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "input 150%",
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "move the camera",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "select workers with a box",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "move",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "gather",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "produce a worker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "build a supply structure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "build a production structure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "produce a squad",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "assign and recall a control group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "use an ability",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "attack-move by minimap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "destroy the objective and win",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "completion is recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial chorus",
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "move the camera",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "select workers with a box",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "move",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "gather",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "produce a worker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "build a supply structure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "build a production structure",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "produce a squad",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "assign and recall a control group",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "use an ability",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "attack-move by minimap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "destroy the objective and win",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "completion is recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "tutorial helix",
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "skirmish",
+      "name": "match starts from the setup screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "skirmish",
+      "name": "enemy headquarters destroyed",
+      "ok": true,
+      "detail": "banner victory at 11.2 min of match time, 102 s of real time"
+    },
+    {
+      "part": "skirmish",
+      "name": "supply block reached and resolved",
+      "ok": true,
+      "detail": "blocked at 16"
+    },
+    {
+      "part": "skirmish",
+      "name": "research queued",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "skirmish",
+      "name": "expansion finished",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "skirmish",
+      "name": "commanded at least 40 combat units",
+      "ok": true,
+      "detail": "peak 51"
+    },
+    {
+      "part": "skirmish",
+      "name": "results screen opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "skirmish",
+      "name": "match won with both resources collected",
+      "ok": true,
+      "detail": "10045 ore, 444 flux"
+    },
+    {
+      "part": "skirmish",
+      "name": "research completed",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "part": "skirmish",
+      "name": "rematch starts a fresh match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "skirmish",
+      "name": "stored replay reproduces every state hash after a reload",
+      "ok": true,
+      "detail": "67 checkpoints, 13418 ticks"
+    },
+    {
+      "part": "skirmish",
+      "name": "draw calls stay under 400 in battle",
+      "ok": true,
+      "detail": "peak 124 calls, 0.89M triangles at 1080p High"
+    },
+    {
+      "part": "skirmish",
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+import { BRUSHES, CAMPS, OBJECTIVES, distToCapsule, CARVE } from '../../content/map';
+import type { HeroId } from '../../content/heroes';
+import type { Snapshot } from '../../protocol/types';
+import type { Nav } from '../../sim/nav';
+import type { WorldView } from '../runtime/view';
+import { PING, type Overlay } from '../render/overlay';
+import type { CameraRig } from '../render/scene';
+const S = Math.SQRT1_2; const EXT = 60;
+/** The minimap is turned 45 degrees so "up" on it matches "up" on screen. */
+export class Minimap {
+  private c: CanvasRenderingContext2D; private base: HTMLCanvasElement; private fog: HTMLCanvasElement; private size = 300; private last = new Map<number, { x: number; z: number; t: number }>(); imgs: Partial<Record<HeroId, HTMLImageElement>> = {}; colorblind = false;
+  constructor(readonly canvas: HTMLCanvasElement, nav: Nav) { this.c = canvas.getContext('2d')!; this.base = this.bake(nav); this.fog = document.createElement('canvas'); this.fog.width = this.fog.height = 300; }
+  private bake(nav: Nav): HTMLCanvasElement {
+    const N = 480, cv = document.createElement('canvas'); cv.width = cv.height = N; const c = cv.getContext('2d')!, im = c.createImageData(N, N), d = im.data;
+    const COL: Record<string, [number, number, number]> = { lane: [206, 190, 156], base: [184, 172, 160], jungle: [74, 122, 88], river: [70, 128, 168], pit: [132, 82, 134] };
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const p = this.un((i + 0.5) / N, (j + 0.5) / N), cl = nav.clearance(p.x, p.z), k = (j * N + i) * 4; if (cl < -3.2) continue; if (cl < 0) { const q = cl > -0.75; d[k] = q ? 196 : 34; d[k + 1] = q ? 160 : 44; d[k + 2] = q ? 98 : 66; d[k + 3] = q ? 255 : Math.max(0, 210 + cl * 60); continue; } let kind = 'jungle', bd = 1e9; for (const s of CARVE) { const w = distToCapsule(s, p.x, p.z) - (s.kind === 'lane' ? 1.2 : s.kind === 'pit' ? 2 : s.kind === 'base' ? 1 : 0); if (w < bd) { bd = w; kind = s.kind; } } const q = COL[kind]; let m = 0.86 + Math.min(0.14, cl * 0.05); for (const b of BRUSHES) if (Math.hypot(b.x - p.x, b.z - p.z) < b.r) m = 0.62; d[k] = q[0] * m; d[k + 1] = q[1] * (m < 0.7 ? m * 1.25 : m); d[k + 2] = q[2] * m; d[k + 3] = 255; }
+    c.putImageData(im, 0, 0); return cv;
+  }
+  to(x: number, z: number): [number, number] { return [((x + z) * S) / EXT / 2 + 0.5, ((z - x) * S) / EXT / 2 + 0.5]; }
+  un(u: number, v: number): { x: number; z: number } { const a = (u - 0.5) * 2 * EXT, b = (v - 0.5) * 2 * EXT; return { x: (a - b) * S, z: (a + b) * S }; }
+  resize(px: number) { this.size = px; const d = Math.min(2, devicePixelRatio); this.canvas.width = this.canvas.height = Math.round(px * d); this.c.setTransform(d, 0, 0, d, 0, 0); }
+  draw(view: WorldView, snap: Snapshot, rig: CameraRig, ov: Overlay, W: number, H: number, reveal: boolean) {
+    const c = this.c, Z = this.size, me = snap.me!, team = snap.heroes.find((h) => h.id === me.id)!.team, ally = '#46b4ff', foe = this.colorblind ? '#ffa62b' : '#ff5a48', u = Z / 300; c.clearRect(0, 0, Z, Z); c.drawImage(this.base, 0, 0, Z, Z);
+    if (!reveal) { const f = this.fog.getContext('2d')!; f.globalCompositeOperation = 'source-over'; f.clearRect(0, 0, 300, 300); f.fillStyle = 'rgba(7,10,26,.45)'; f.fillRect(0, 0, 300, 300); f.globalCompositeOperation = 'destination-out'; for (const q of view.units.values()) { if (q.s.tm !== team || q.s.k === 'wall' || q.s.k === 'decoy') continue; const r = ((q.s.k === 'minion' || q.s.k === 'ward' ? 8 : 11) / EXT / 2) * 300, [a, b] = this.to(q.x, q.z); f.beginPath(); f.arc(a * 300, b * 300, r, 0, 7); f.fill(); } f.globalCompositeOperation = 'destination-in'; f.drawImage(this.base, 0, 0, 300, 300); c.drawImage(this.fog, 0, 0, Z, Z); }
+    const P = (x: number, z: number) => { const [a, b] = this.to(x, z); return [a * Z, b * Z] as const; };
+    for (const q of CAMPS) { const [x, y] = P(q.x, q.z); c.fillStyle = q.buff ? '#ffcf5a' : 'rgba(255,230,170,.55)'; c.beginPath(); c.arc(x, y, (q.buff ? 3 : 2) * u, 0, 7); c.fill(); }
+    for (const o of snap.objs) { const p = OBJECTIVES[o.t], [x, y] = P(p.x, p.z), col = o.t === 'gale' ? '#9ff2ff' : o.t === 'stone' ? '#ffb14a' : '#ff7be0', r = (o.t === 'colossus' ? 8 : 6.5) * u; c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = o.up ? col : 'rgba(20,24,44,.8)'; c.strokeStyle = o.up ? '#fff' : col; c.lineWidth = 1.5 * u; c.fillRect(-r * 0.7, -r * 0.7, r * 1.4, r * 1.4); c.strokeRect(-r * 0.7, -r * 0.7, r * 1.4, r * 1.4); c.restore(); }
+    for (const q of view.units.values()) { const s = q.s, [x, y] = P(q.x, q.z), col = s.tm === 2 ? '#ffcf5a' : s.tm === team ? ally : foe; if (s.k === 'structure') { const r = (s.t === 'engine' ? 8 : s.t === 'seal' ? 5 : 5.5) * u; c.fillStyle = '#0a1022'; c.strokeStyle = '#0a1022'; c.fillStyle = col; c.lineWidth = 2 * u; c.beginPath(); if (s.t === 'engine') { for (let i = 0; i < 6; i++) c.lineTo(x + Math.cos(i * 1.047) * r, y + Math.sin(i * 1.047) * r); } else if (s.t === 'seal') { c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); } else c.rect(x - r * 0.62, y - r * 0.9, r * 1.24, r * 1.8); c.closePath(); c.stroke(); c.fill(); } else if (s.k === 'minion') { c.fillStyle = col; c.fillRect(x - 1.6 * u, y - 1.6 * u, 3.2 * u, 3.2 * u); } else if (s.k === 'ward') { c.strokeStyle = s.tm === team ? '#b6ffcf' : foe; c.lineWidth = 1.6 * u; c.beginPath(); c.arc(x, y, 3 * u, 0, 7); c.stroke(); } }
+    c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 1.4 * u; c.beginPath(); for (const [a, b] of [[0, 0], [W, 0], [W, H], [0, H]]) { const g = rig.ground(a, b, W, H), [x, y] = P(g.x, g.z); c.lineTo(x, y); } c.closePath(); c.stroke();
+    for (const h of [...snap.heroes].sort((a, b) => (a.id === me.id ? 1 : 0) - (b.id === me.id ? 1 : 0))) {
+      if (h.vis && h.x !== undefined) this.last.set(h.id, { x: h.x, z: h.z!, t: snap.time }); if (h.dead) { this.last.delete(h.id); continue; } const l = this.last.get(h.id); if (!l) continue; const stale = snap.time - l.t; if (stale > 12) continue; const v = view.units.get(h.id), [x, y] = P(v && h.vis ? v.x : l.x, v && h.vis ? v.z : l.z), r = (h.id === me.id ? 10.5 : 9.5) * u, im = this.imgs[h.hero]; c.globalAlpha = stale > 0.2 ? Math.max(0.15, 0.55 - stale * 0.035) : 1; c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#111a30'; c.fill(); c.clip(); if (im) c.drawImage(im, x - r * 1.05, y - r * 1.05, r * 2.1, r * 2.1); c.restore(); c.strokeStyle = h.id === me.id ? '#ffe27a' : h.team === team ? ally : foe; c.lineWidth = 2.4 * u; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); if (stale > 0.6) { c.fillStyle = '#fff'; c.font = `800 ${11 * u}px "Archivo Variable", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, y); } c.globalAlpha = 1;
+    }
+    for (const q of ov.pings) { const [x, y] = P(q.x, q.z), k = (q.t * 1.4) % 1; c.strokeStyle = PING[q.k].c; c.lineWidth = 2.5 * u; c.globalAlpha = 1 - k; c.beginPath(); c.arc(x, y, (4 + k * 20) * u, 0, 7); c.stroke(); c.globalAlpha = 1; c.fillStyle = PING[q.k].c; c.beginPath(); c.arc(x, y, 3.5 * u, 0, 7); c.fill(); }
+  }
+}

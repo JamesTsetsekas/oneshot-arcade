@@ -1,0 +1,6 @@
+// Dev helper: node scripts/shot.mjs outDir "name|query" ...
+import { launch } from './browser.mjs';
+const seen = new Map(), say = (...a) => { const t = a.join(' ').slice(0, 420), k = t.slice(2, 90), n = (seen.get(k) ?? 0) + 1; seen.set(k, n); if (n <= 2 && seen.size < 25) console.log(t); };
+const [, , out, ...views] = process.argv; const b = await launch();
+const run = async (v, again = true) => { const [name, q, wait] = v.split('|'); const p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('console', (m) => say(name, m.type(), m.text())); let fail, stale = false; p.on('response', (r) => { if (r.status() === 504) stale = true; }); const dead = new Promise((_, r) => { fail = r; }); dead.catch(() => {}); p.on('pageerror', (e) => { console.log(name, 'ERR', e.message.slice(0, 600)); fail(e); }); await p.goto(`http://localhost:5920/?dev&${q}`); await Promise.race([p.waitForFunction('window.ready', null, { timeout: 25000 }), dead]).catch((e) => console.log(name, 'not ready', e.message.slice(0, 80))); if (stale && again) { await p.close(); await new Promise((r) => setTimeout(r, 1500)); return run(v, false); } await p.waitForTimeout(Number(wait ?? 300)); await p.screenshot({ path: `${out}/${name}.png` }); await p.close(); };
+await Promise.all(views.map((v) => run(v))); await b.close();

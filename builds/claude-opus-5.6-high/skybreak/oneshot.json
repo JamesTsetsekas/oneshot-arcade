@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "game": "skybreak",
+  "model": "claude-opus-5.6-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-22",
+  "startedAt": "2026-12-22T22:49:52Z",
+  "finishedAt": "2026-12-23T00:12:05Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 77,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "WebGL 2",
+    "React",
+    "Web Workers",
+    "Web Audio",
+    "Vitest",
+    "Playwright"
+  ],
+  "summary": "A 24-player no-build battle royale against bots on an original 1.2 km island, playable offline from skiff drop to last one standing.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 7,
+    "fidelity": 7
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Click the game to capture the mouse. Checked only with automated headless Chromium on an Apple M1; feel and audio have not been judged by a person. On medium quality the 1% low is about 40 fps, below the brief's 50 fps target.",
+  "purity": "one-shot",
+  "durationMinutes": 82
+}

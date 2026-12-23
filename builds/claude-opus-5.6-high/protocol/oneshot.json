@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "game": "protocol",
+  "model": "claude-opus-5.6-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-22",
+  "startedAt": "2026-12-22T22:19:18Z",
+  "finishedAt": "2026-12-22T23:35:31Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 61,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "React",
+    "Web Workers",
+    "Web Audio",
+    "Vitest",
+    "Playwright"
+  ],
+  "summary": "A 5v5 tactical FPS in the browser: buy, breach and hold two vaults with four bot teammates against five bots, on an authoritative 64 Hz simulation.",
+  "selfScore": {
+    "playability": 7,
+    "polish": 7,
+    "fidelity": 5
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Core loop is playable start to finish against bots. Human multiplayer, rating, reconnect and replays are not built. Audio and physical mouse feel are not verified. Process note: the session once ran a name-matched pkill while cleaning up its test browsers. No human intervention.",
+  "purity": "one-shot",
+  "durationMinutes": 76
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "game": "meridian",
+  "model": "claude-opus-5.6-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-22",
+  "startedAt": "2026-12-22T23:35:55Z",
+  "finishedAt": "2026-12-23T02:17:24Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 58,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "Rapier",
+    "React"
+  ],
+  "summary": "Ride, drive and sneak through a living harbour city as a courier exposing a crooked port contract, where the law only knows what somebody saw.",
+  "selfScore": {
+    "playability": 7,
+    "polish": 7,
+    "fidelity": 7
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "All four missions were completed by a scripted bot in headless Chrome. No human has played it or heard the audio.",
+  "purity": "one-shot",
+  "durationMinutes": 161
+}

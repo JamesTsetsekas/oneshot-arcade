@@ -1,0 +1,43 @@
+{
+  "name": "skybreak",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --port 5950",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5951",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "soak": "tsx tools/soak.ts",
+    "report:loot": "tsx tools/loot-report.ts",
+    "report:storm": "tsx tools/storm-report.ts",
+    "host": "tsx tools/host.ts",
+    "e2e": "node tools/e2e.mjs",
+    "bench": "node tools/bench.mjs",
+    "capture": "node tools/capture.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
+  }
+}

@@ -1,0 +1,9 @@
+/** Minimal static server that mounts dist/ under a nested path, to prove the build works from any sub-path. */
+import { createServer } from 'node:http'; import { readFile, stat } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
+const dist = fileURLToPath(new URL('../dist/', import.meta.url)), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
+export async function serve(port = 5962, base = '/arcade/games/meridian/') {
+  await stat(join(dist, 'index.html')); const miss = [];
+  const s = createServer(async (q, r) => { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (!p.startsWith(base)) { miss.push(p); r.writeHead(404).end(); return; } const f = normalize(join(dist, p.slice(base.length) || 'index.html')); if (!f.startsWith(dist)) { r.writeHead(403).end(); return; } try { const b = await readFile(f); r.writeHead(200, { 'content-type': T[extname(f)] ?? 'application/octet-stream' }).end(b); } catch { miss.push(p); r.writeHead(404).end(); } });
+  await new Promise((ok, no) => s.once('error', no).listen(port, '127.0.0.1', ok)); return { url: `http://127.0.0.1:${port}${base}`, miss, close: () => new Promise((ok) => { s.closeAllConnections(); s.close(ok); }) };
+}
+export async function browser(extra = []) { const { chromium } = await import('playwright'); const args = ['--ignore-gpu-blocklist', '--mute-audio', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), ...extra]; try { return await chromium.launch({ channel: 'chrome', headless: true, args }); } catch { return chromium.launch({ headless: true, args }); } }

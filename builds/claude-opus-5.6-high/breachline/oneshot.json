@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "game": "breachline",
+  "model": "claude-opus-5.6-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-22",
+  "startedAt": "2026-12-22T20:48:10Z",
+  "finishedAt": "2026-12-22T22:37:22Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 89,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "React",
+    "Vitest",
+    "Node ws (optional server)"
+  ],
+  "summary": "A browser arcade FPS slice: 6v6 Team Clash against bots on one original island map, with nine weapons, momentum supports, progression and an authoritative simulation shared with an optional match server.",
+  "selfScore": {
+    "playability": 7,
+    "polish": 7,
+    "fidelity": 7
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Tested only in headless Chromium on an Apple M1; not played by hand. Single player needs only static hosting. Online play needs the optional server and ?server= in the URL.",
+  "purity": "one-shot",
+  "durationMinutes": 109
+}

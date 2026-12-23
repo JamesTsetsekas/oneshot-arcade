@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "game": "farestorm",
+  "model": "claude-opus-5.6-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-22",
+  "startedAt": "2026-12-23T00:06:05Z",
+  "finishedAt": "2026-12-23T01:32:11Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 84,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Babylon.js",
+    "Rapier",
+    "React",
+    "Web Audio API",
+    "Vitest"
+  ],
+  "summary": "An original arcade taxi game set in the steep harbour city of Galeport, where every fare you deliver in time buys more seconds on the clock, with four modes, three taxis, 32 destinations and 19 shortcuts.",
+  "selfScore": {
+    "playability": 8,
+    "polish": 8,
+    "fidelity": 7
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Not playtested by a person, and audio was measured but not heard. 1% low frame rates miss the brief's 50 FPS target on an Apple M1 at 1080p. No leaderboard backend. Gameplay screenshots were driven by the built-in autopilot.",
+  "purity": "one-shot",
+  "durationMinutes": 86
+}

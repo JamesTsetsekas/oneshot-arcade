@@ -1,0 +1,4 @@
+/** Tile captures into one image. node tools/sheet.mjs out.png cols a.png b.png ... */
+import { chromium } from "playwright-core"; import { readFileSync } from "node:fs"; import { basename } from "node:path";
+const [out, cols, ...f] = process.argv.slice(2), b = await chromium.launch({ channel: "chrome", headless: true }), p = await b.newPage({ viewport: { width: cols * 800, height: Math.ceil(f.length / cols) * 450 } });
+await p.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(${cols},800px)">${f.map((x) => `<div style="position:relative;height:450px"><img style="width:800px;height:450px" src="data:image/png;base64,${readFileSync(x).toString("base64")}"><b style="position:absolute;right:4px;top:40%;background:#fff;font:16px sans-serif">${basename(x, ".png")}</b></div>`).join("")}`); await p.screenshot({ path: out }); await b.close();

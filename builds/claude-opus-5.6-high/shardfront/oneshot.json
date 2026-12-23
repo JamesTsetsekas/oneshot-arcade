@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "game": "shardfront",
+  "model": "claude-opus-5.6-high",
+  "status": "complete",
+  "harnessVersion": "v1.1",
+  "date": "2026-12-22",
+  "startedAt": "2026-12-22T20:17:09Z",
+  "finishedAt": "2026-12-22T22:49:37Z",
+  "build": {
+    "command": "npm run build",
+    "output": "dist"
+  },
+  "screenshot": "oneshot/screenshot.png",
+  "tests": {
+    "passed": 69,
+    "failed": 0
+  },
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "Three.js (WebGL 2)",
+    "React",
+    "Web Workers",
+    "Web Audio",
+    "IndexedDB",
+    "Vitest",
+    "Playwright"
+  ],
+  "summary": "A browser real-time strategy game with two asymmetric factions, fog of war, a scouting AI, tutorials and self-verifying replays, generated entirely in code.",
+  "selfScore": {
+    "playability": 7,
+    "polish": 7,
+    "fidelity": 8
+  },
+  "readme": "README.md",
+  "report": "ONESHOT-REPORT.md",
+  "notes": "Needs desktop Chrome or Edge with WebGL 2. Checked only in headless Chrome 159 on an Apple M1; sound was never listened to and no person has played it. Another 86 end-to-end browser checks pass with npm run check:browser.",
+  "purity": "one-shot",
+  "durationMinutes": 152
+}

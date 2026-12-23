@@ -1,0 +1,39 @@
+{
+  "name": "crownfall",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --port 5940 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5941 --strictPort",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "headless-match": "vite-node scripts/headless-match.ts",
+    "fairness": "vite-node scripts/fairness.ts",
+    "bench": "vite-node scripts/bench.ts",
+    "map": "vite-node scripts/ascii-map.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

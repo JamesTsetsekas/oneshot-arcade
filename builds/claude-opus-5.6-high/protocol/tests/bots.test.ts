@@ -1,0 +1,6 @@
+import { expect, it } from 'vitest';
+import { Room } from '../src/sim/room';
+
+const play = (seed: number, difficulty: 'recruit' | 'regular' | 'veteran' = 'regular') => { const r = new Room({ mode: 'match', format: 'short', difficulty, seed }); r.start([]); let guard = 64 * 60 * 40; const cost: number[] = []; while (!r.result && guard--) { const t = performance.now(); r.step(); cost.push(performance.now() - t); for (const p of r.players) if (!Number.isFinite(p.body.x) || p.money < 0 || p.money > 12000) throw new Error('bad state'); } cost.sort((a, b) => a - b); return { r, p95: cost[Math.floor(cost.length * 0.95)] }; };
+it('bots finish a short match with a winner, kills and at least one arm', () => { const { r, p95 } = play(1234); expect(r.result).not.toBeNull(); expect(r.result!.winnerSquad).toBeGreaterThanOrEqual(0); expect(r.log.length).toBe(r.score[0] + r.score[1]); expect(r.players.reduce((n, p) => n + p.k, 0)).toBeGreaterThan(15); expect(p95).toBeLessThan(6); });
+it('is deterministic for a seed', () => { const sig = (r: Room) => r.log.map((l) => l.winner + l.reason + l.alive.join()).join('|') + r.players.map((p) => p.k + '/' + p.dmg).join(); expect(sig(play(77).r)).toBe(sig(play(77).r)); });

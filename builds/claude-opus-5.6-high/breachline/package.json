@@ -1,0 +1,42 @@
+{
+  "name": "breachline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Breachline - an original browser arcade FPS vertical slice (6v6 Team Clash with bots).",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --port 5920 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5920 --strictPort",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "server": "tsx server/index.ts",
+    "bake": "tsx scripts/bake-textures.ts && tsx scripts/bake-lightmap.ts",
+    "balance": "tsx scripts/balance.ts",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
+  }
+}
