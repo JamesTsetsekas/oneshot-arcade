@@ -1,0 +1,1 @@
+export{Y as defaultVertexShaderWGSL}from"./babylon-CI_G_eHB.js";

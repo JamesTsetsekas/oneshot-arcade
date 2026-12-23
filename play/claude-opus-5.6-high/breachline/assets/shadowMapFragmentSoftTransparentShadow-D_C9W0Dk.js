@@ -1,0 +1,1 @@
+export{et as shadowMapFragmentSoftTransparentShadowWGSL}from"./babylon-CI_G_eHB.js";

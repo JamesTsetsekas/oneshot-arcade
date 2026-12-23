@@ -1,0 +1,1 @@
+export{Nt as OptimizeIndices}from"./babylon-CI_G_eHB.js";

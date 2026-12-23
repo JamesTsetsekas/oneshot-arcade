@@ -1,0 +1,1 @@
+export{W as extractHighlightsPixelShaderWGSL}from"./babylon-CI_G_eHB.js";

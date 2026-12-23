@@ -1,0 +1,1 @@
+export{A as pbrVertexShaderWGSL}from"./babylon-CI_G_eHB.js";

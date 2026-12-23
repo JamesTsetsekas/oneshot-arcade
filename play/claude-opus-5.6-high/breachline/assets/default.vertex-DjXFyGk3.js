@@ -1,0 +1,1 @@
+export{Dt as defaultVertexShader}from"./babylon-CI_G_eHB.js";

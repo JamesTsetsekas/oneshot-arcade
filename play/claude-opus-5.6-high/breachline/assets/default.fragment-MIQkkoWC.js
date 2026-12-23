@@ -1,0 +1,1 @@
+export{Ot as defaultPixelShader}from"./babylon-CI_G_eHB.js";

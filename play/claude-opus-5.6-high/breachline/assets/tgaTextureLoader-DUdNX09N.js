@@ -1,0 +1,1 @@
+export{Pt as _TGATextureLoader}from"./babylon-CI_G_eHB.js";

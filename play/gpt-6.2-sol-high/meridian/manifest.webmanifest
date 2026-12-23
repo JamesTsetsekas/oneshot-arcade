@@ -1,0 +1,10 @@
+﻿{
+  "name": "Meridian Run",
+  "short_name": "Meridian",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#162820",
+  "background_color": "#162820",
+  "icons": [{ "src": "./app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
